@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>📖 Thoáng Mơ Mộng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: url('https://www.transparenttextures.com/patterns/paper-fibers.png') repeat;
+      font-family: 'Patrick Hand', cursive;
+      color: #4b3b3b;
+      padding: 30px;
+    }
+
+    .notebook {
+      max-width: 850px;
+      margin: auto;
+      background: #fffef9;
+      padding: 50px 60px;
+      border: 4px double #d4bfa5;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      text-align: center;
+      font-size: 60px;
+      color: #9c3d3d;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px #f5e3e3;
+    }
+
+    h1::after {
+      content: '— TÔN HOÀNG KHÔI —';
+      display: block;
+      font-size: 18px;
+      font-family: 'Patrick Hand', cursive;
+      color: #6f4c4c;
+      margin-top: 5px;
+    }
+
+    .poem {
+      margin-bottom: 60px;
+      padding: 25px 35px;
+      background: #fffaf0e6;
+      border-left: 6px solid #b55d5d;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .poem.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .poem h3 {
+      margin-top: 0;
+      font-size: 26px;
+      color: #7b3e3e;
+      font-weight: normal;
+    }
+
+    .poem p {
+      font-size: 18px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    .pagination {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .pagination button {
+      font-family: 'Patrick Hand', cursive;
+      background: #d9a1a1;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .pagination button:hover {
+      background: #b36a6a;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #888;
+      margin-top: 60px;
+      font-style: italic;
+    }
+
+    .notebook::before, .notebook::after {
+      content: "✿";
+      font-size: 28px;
+      color: #d9a1a1;
+      position: absolute;
+    }
+
+    .notebook::before {
+      top: 25px;
+      left: 25px;
+    }
+
+    .notebook::after {
+      bottom: 25px;
+      right: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="notebook">
+    <h1>Thương</h1>
+
+    <div id="poemContainer"></div>
+
+    <div class="pagination">
+  <button onclick="prevPage()">← Trang trước</button>
+  <input type="number" id="pageInput" min="1" style="width: 60px; padding: 5px; font-family: 'Patrick Hand'; font-size: 16px; border-radius: 5px; border: 1px solid #ccc;" placeholder="1">
+  <button onclick="goToPage()">Đi tới</button>
+  <button onclick="nextPage()">Trang sau →</button>
+</div>
+
+
+    <footer>© 2025 - Viết từ những xúc cảm không tên...</footer>
+  </div>
+
+  <script>
+    const poems = [
+      {
+        title: "Thương Nhớ Một Người",
+        content: `Thương em chẳng nói nên lời 
+Tình này anh gửi lên bầu trời cao 
+Mây mờ gió thổi rì rào
+Con tim thổn thức lao đao vì nàng`
+      },
+      {
+        title: "Xót Xa",
+        content: `Trăng đêm nay sao sáng quá  
+Làm ta nhớ lại chuyện buồn đã qua 
+Trăng đêm nay sáng đến lạ 
+có chăng cuộc tình nào cũng xót xa
+
+Hết duyên rồi đành buông thả
+Cố gắng vượt qua những nỗi ưu sầu
+Buồn vui gác lại lên tàu
+Cho ra biển lớn, phai màu dần thôi`
+      },
+      {
+        title: "Thanh Xuân",
+        content: `Mây mờ phủ ánh chiều tà
+Trăng thanh gió mát, tình nàng với ta
+Vội vàng để rồi lướt xa
+Mang bao nỗi nhớ, phong ba cuộc tình
+
+Tình anh như ánh bình minh
+Đơn côi lẻ bóng, 1 mình thôi sao?
+Bình minh ở tận trời cao
+Làm sao hiểu thấu lòng này người ơi
+
+Tình em sao cứ nửa vời
+Chẳng cao vời vợi như ngày đầu tiên
+Phải chăng tại anh không tiền
+Địa vị chẳng có, khó lòng tiến xa
+
+Em là cô gái ngọc ngà
+Nhà cao cửa rộng, dáng người kiêu sa
+Anh buồn anh hát bài ca
+Quên đi nỗi nhớ, cho qua cuộc tình
+
+Nhiều đêm tự hỏi lòng mình
+Làm sao có được cuộc tình như thơ
+Phải chăng chỉ có trong mơ
+Gầy gò thân xác, hoang xơ cõi lòng
+
+Nhiều đêm ngậm ngùi nhớ mong
+Lòng anh đau lắm, nàng có biết không
+Chỉ mong được nàng cảm thông
+Cùng anh đi hết tuổi thời thanh xuân.`
+      },
+      {
+        title: "Con Gái Xứ Quảng",
+        content: `Gửi người con gái tôi thương
+Nhiều đêm tỉnh giấc, tương tư về nàng
+Nhiều đêm nhung nhớ, lỡ làng
+Tìm đường vào được tim nàng người ơi
+
+Tình đẹp ở tuổi đôi mươi
+Tràn đầy sức sống, tươi vui mỗi ngày
+Chẳng lo mai một hao gầy
+Tình anh vẫn mãi như ngày mới yêu
+
+Từ ngày rung động, liêu xiêu
+Lòng anh thầm nghĩ chỉ yêu mỗi nàng
+Dáng người xinh xăn, gọn gàng
+Làm cho anh phải vội vàng làm quen
+
+Em có phải con xứ quảng?
+Bởi anh nghe thoang thoảng ở đâu đây
+Không phải trời chẳng phải mây
+Mà hương thơm làm đăm say lòng người`
+      },
+      {
+        title: "Lá Diêu Bông",
+        content: `Hiểu lắm chứ, tình đơn phương
+Nỗi vấn vương anh mang theo tất cả
+Nay trên dòng đời hối hả
+Ta đi tìm loại lá tưởng viễn vong
+
+Lời hẹn thề lá diêu bông
+Anh bỏ công sức giang lao đi tìm
+Đến khi trăng tựa lưỡi liềm
+Ta ngồi dưới bóng trong niềm hân hoan
+
+Năm xưa thi sĩ Hoàng Cầm
+Đã nêu  trong nét lặng trầm sơ khai
+Bài thơ dự báo tương lai
+Mai em sang bảo , theo ai lấy chồng `
+      },
+      {
+        title: "Đợi!",
+        content: `Trời đổ mưa, lòng vẫn đợi
+Tôi ngồi đợi người con gái tôi thương.`
+      },
+      {
+        title: "Trời Nổi Gió",
+        content: `Trời giông bão, gợn những nỗi u hoài
+Trời trong xanh, nhung nhớ bóng hình ai
+Tưởng đã phai, hình dáng em lúc trước
+Thấy em rồi, kỉ niệm lướt qua tim`
+      },
+      {
+        title: "Lần Cuối",
+        content: `Anh gửi em lần cuối
+Những yêu thương vội vàng
+Anh trao em lần cuối
+Những tình cảm trái ngang
+
+Cuộc đời lật sang trang
+Viết thêm nhiều dang dở
+Cùng bao nhiêu trắc trở 
+Biết than thở cùng ai
+
+Chẳng còn buổi sớm mai
+Ai gọi em thức dậy
+Chẳng còn phải che đậy
+Nỗi sầu đầy trong tôi
+
+Nụ cười hiền trên môi
+Làn gió thổi đi rồi
+Đêm tối vẫn rối bời
+Vì từng lời của em `
+      },
+      {
+        title: "Một Màu",
+        content: `Nếu như nắng có tắt
+Thế giới còn một màu
+Anh vội lau nước mắt
+Xin mình đừng bỏ nhau`
+      },
+      
+      {
+        title: "Lá Diêu Bông",
+        content: `Chàng khờ lấy bút làm thơ
+Viết về cô gái trong mơ của mình
+Viết lên những nỗi tâm tình
+Chàng khờ nhận lại là tình trăm năm`
+      },
+      {
+        title: "Nắng Vàng",
+        content: `Em là nắng vàng trong xuân mới 
+Em cười phơi phới hấp hồn anh 
+Em là thanh nữ anh say đắm 
+Em cười đằm thắm cả ngày xuân
+
+Vẻ đẹp thuần khiết, chẳng giống ai 
+Làm anh say mê cả đêm dài 
+Trăng tách làm hai, anh vẫn thế 
+Yêu đến tận thế chẳng phôi phai 
+
+Khi yêu vẫn có phút bi hài 
+Đợi dòng tin nhắn, bóng hình ai 
+Con tim anh không ngừng khắc khoải 
+Mãi u hoài , sao mãi bi ai ? 
+
+Tương lai, nhất định anh sẽ ngõ 
+Ngõ đôi lời, được nói yêu em 
+Len lỏi màn đêm, trăng bên thềm 
+Viết thêm đôi lời trong hơi men`
+      },
+      {
+        title: "Một Lòng",
+        content: `Một lòng một dạ vì thương
+Vì người con gái vấn vương đêm ngày
+Nỗi niềm sao khó tỏ bày
+Lòng này ai hiểu cho tròn người ơi`
+      },
+      {
+        title: "Bất Chợt",
+        content: `Đã từng sống trọn với tình yêu 
+Thơ thẩn ngẫn ngơ cả buổi chiều
+Lạc mình, hồn phiêu theo chiều gió
+đã có, nhưng chỉ có trong tim`
+      },
+      {
+        title: "Cô Đơn",
+        content: `Đêm tàn, rượu cạn, tình tan
+Mình ta lê bước lang thang giữa đời
+Tình yêu sao khó ngỏ lời
+Nói sao cho tỏ, cho vơi nỗi sầu
+
+Mình ta thức trắng đêm thâu
+Mong sao được ở dài lâu bên người
+Ta vui khi thấy nàng cười
+ta buồn khi thấy người nàng sánh vai
+
+Bên nàng tuy chưa có ai
+Nhưng rồi cũng sẽ có ngày đan tay
+Mưa phùn mưa vẫn bay bay
+Mong người em chọn thay tôi yêu nàng
+
+Mong người đừng quá phủ phàng
+Để cho nước mắt ngập tràn khoé mi 
+Kỉ niệm, ký ức khắc ghi
+Cùng tôi gắn bó xuân thì bên nhau
+
+Mong người đừng vội quên mau
+Thời gian quý báu ta từng kề vai
+Mong người có một tương lai
+Hạnh phúc ấm áp bên ai suốt đời`
+      },
+      {
+        title: "Kẻ Đa Tình!",
+        content: `Ai thương một kẻ đa tình
+Vấn vương suốt kiếp bóng hình này thôi
+Tình thề hứa chẳng phai phôi
+Bao giờ ta mới trao nhau môi nồng`
+      },
+      {
+        title: "Một Năm",
+        content: `Một năm mối tình đơn phương
+Một năm mòn mỏi vấn vương đợi nàng
+Một năm nhung nhớ lỡ làng
+Một năm nuối tiếc vội vàng khi xưa
+
+Một năm đợi nàng dưới mưa
+Một năm anh chở đón đưa nàng về
+Một năm dưới ánh trăng thề
+Thế nhưng nàng nỡ theo người về đâu`
+      },
+      {
+        title: "Người Đã Sang Sông",
+        content: `Ta sống một kiếp đa tình
+Ta mong được ở bên người mình thương
+Dặn lòng ta chẳng vấn vương
+Mủi lòng khi thấy người thương theo chồng
+
+Trăng tà khẽ ngó xuống sông
+Hai gia đình họ kết tình thông gia
+Giờ nàng cũng chẳng bên ta
+Chúc cho nàng sẽ thiết tha mặn nồng
+
+Kỉ niệm nhạt hoá hư không
+Giờ đây ta lại lông bông giữa đời
+Ánh trăng soi lối gọi mời
+Men say thúc đẩy, giữa trời thác oan`
+      },
+
+      {
+        title: "Cơ Hội Mong Manh",
+        content: `Mỗi người mỗi kiếp tha phương
+Nay đây mai đó, người thương chẳng gần
+Mây mờ che khuất hồng trần
+Bao ngày nhung nhớ,  bao ngày ngẩn ngơ
+Trăng mờ khẽ rọi bơ vơ
+Nước sông lặng chảy, hững hờ tháng năm
+Ta buồn ta đành biệt tăm
+Trăm năm tri kỉ người ,người còn trong tim
+Có yêu xin đừng lặng im
+Nhiều năm lạc lối, gian lao kiếm tìm
+Đêm nay trăng hình lưỡi liềm
+Viết lên vài ý nỗi niềm trong ta 
+Mong người đừng vội rời xa 
+Cho nhau cơ hội , đôi ta kết thành`
+      },
+      {
+        title: "Mãi Mãi",
+        content: `Tình xưa nghĩa cũ đã tàn phai
+Cớ sao em mãi nỗi u hoài
+Để  tim anh không ngừng khắc khoải
+Mãi chờ, mãi đợi, mãi thương ai
+
+Thầm chúc cho em ở tương lai
+Cùng ai gắn bó cả ngày dài
+Kề vai sát cánh thương em mãi
+Yêu đến trọn đời, mãi không phai
+`
+      },
+      {
+        title: "Đơn Độc!",
+        content: `Thân trai kiếp sống gian nan
+Di hành độc bước lang thang một mình
+Thân trai sống trọn chữ tình
+Một lòng một dạ với người mình thương`
+      },
+      {
+        title: "Nhớ!",
+        content: `Đêm nay tôi là chàng thi sĩ
+Viết nỗi buồn giải toả sầu bi
+Nhắm mắt chìm vào giấc mộng mị
+Tôi lại nhớ người lúc xuân thì`
+      },
+      {
+        title: "Chiều Buồn Lỡ Hẹn",
+        content: `Phảng phất hương thơm trên vai áo
+Gửi vào áng mây chút tình anh
+Tình  này  mong manh sao dễ vỡ
+Mất em, anh ngỡ hoá hư không
+
+Em xinh, em đẹp tựa hoa hồng
+Anh trồng bằng nỗi niềm thương nhớ
+Đêm đến bơ vơ, anh trăn trở
+Nhớ từ làn tóc, nhớ thương em
+
+Nhớ giọng nói ngọt ngạo, dịu êm
+Nhớ kĩ niệm, đêm đêm lại ùa về
+Đầu ấp vai kề, từng chung lối
+Giờ mình anh, bóng tối vây quanh
+`
+      },
+      {
+        title: "Chúc Phúc Cho Em",
+        content: `Hoàng hôn nắng lại vội tà
+Một năm bên cạnh người mà ta thương
+Tiếc thay tình cảm đơn phương
+Gửi người một mối tương tư chẳng rời
+
+Trăng thanh gió vắng đưa lời
+Khoảng thời gian nữa ta đành rời xa 
+Mộng mơ phiêu bạc bôn ba
+Đem theo hình bóng ai xa nơi này
+
+Đời bạc nhấp chút men cay
+Tình bạc nhớ cảnh ai đan tay người 
+Người ta làm cho nàng cười
+Tâm hồn phấn khởi tươi vui sớm chiều
+
+Đời ta sao mãi buồn thiêu
+Vấn vương lạc lối nhiều điều oái ăm
+Thương nàng ta đành biệt tăm
+Để nàng vẹn kiếp trăm năm bên người`
+      },
+      {
+        title: "Mái Trường xưa",
+        content: `Mười hai năm mộng mơ trang giấy trắng
+Giờ chia xa lòng trĩu nặng niềm riêng
+Gió khẽ qua, lòng ai vừa trống vắng,
+Lệ trên mi, ai giấu nỗi ưu phiền
+
+Mười hai năm thương nhớ miền kí ức
+Chúc hồn nhiên xin gửi lại sân trường
+Mai bước chân ra dòng đời xuôi ngược
+Đừng ngoảnh đầu kẻo ký ức vấn vương
+
+Mười hai năm ngắm nhìn hoa phượng nở 
+Lời thầy cô như gió thoảng muôn phương
+Nhớ ngày xưa, thuở còn nhiều bỡ ngỡ 
+Nhờ cô thầy cùng diều dắt yêu thương 
+
+Mười hai năm ta giẫm nắng phơi sương
+Phải rèn luyện trên con đường vất vả
+Để mai sau trên cuộc đời hối hả
+Ta có đủ kiến thức để vươn xa `
+      },
+      {
+        title: "Trăng Khuyết Lỡ Hẹn",
+        content: `Hết ngày hết tháng hết năm
+Lòng ta vẫn đợi xa xăm ngút trời
+Tình ta vẫn mãi cao vời
+Nào đâu ngờ được nàng mời chung vui
+`
+      },
+      {
+        title: "Kẻ Khờ",
+        content: `Ai kia cứ bảo ta khờ
+Một lòng một dạ đợi chờ ngẫn ngơ
+Đêm trăng khuya vắng hững hờ
+Người thương ấm áp bên bờ vai ai`
+      },
+      {
+        title: "Bến Mộng Không Em",
+        content: `Một lòng một dạ vì ai
+Nhiều đêm thao thức lai rai một mình
+Men say hoà cùng chữ tình
+Lòng nhiều day dứt nhìn người buồn đau
+
+Người ơi nỗi buồn qua mau
+Bao nhiêu ấm ức, sau này cũng phai
+Người ơi người còn tương lai
+Ngày mai phía trước, tương lai đang chờ
+
+Người buồn người lặng như tờ
+Người buồn người lại ơ thờ với tôi
+Nhìn từng làn tóc đôi môi
+Nàng ơi , thật đấy tôi thương nàng rồi!
+
+Thương nàng tôi nói đôi lời
+Cớ sao nàng lại:"trời,đừng thương tôi"
+Nỗi buồn cứ thế nhân đôi
+Trải qua năm tháng tồi tệ biết bao
+
+Đêm đến hoà cùng vì sao
+Dưới bến sông cũ lao đao vì tình
+Mong sao nàng hiểu lòng mình
+Cho tôi cơ hội chứ chứ đừng lặng thinh!`
+      },
+      {
+        title: "Khúc Thu Sầu",
+        content: `Kẻ khờ kẻ dại ngắm trăng
+Lòng còn nặng trĩu phải chăng nhớ người
+Đẹp xinh mái tóc nụ cười
+Người thì phơi phới người thì biệt tăm`
+      },
+      {
+        title: "Xuân Này Có Em",
+        content: `Xuân tràn ngập khắp  quê mình
+Rộn ràng trước ngõ, linh đình pháo hoa
+Áo dài trong nắng thướt tha
+Em xinh em đẹp chẳng ngoa bao giờ`
+      },
+      {
+        title: "Kí Ức",
+        content: `Đơn phương ngập ngừng đã lâu
+cũng phải  đến lúc nói câu tỏ tình
+đơn phương lưu luyến bóng hình
+nhớ người con gái mình đem lòng thương
+Mong cho dệt mối uyên ương
+Vì người sẽ cố ươm mầm tương lai
+Miệt mài trong những đêm dài
+Chỉ mong đổi lấy một mai có người
+Nàng ơi xin chớ vội cười
+Khi xưa lười nhát khi thời lại chăm
+Nghĩ cho một mối trăm năm
+Nghĩ cho ánh mắt đăm đăm xế chiều
+nghĩ cho thật biết bao điều
+Nghĩ đi nghĩ lại mỹ miều điều hay`
+      },
+      {
+        title: "Trộm nhìn",
+        content: `Thơ thẩn trộm nhìn em ngủ say
+Nhẹ nhàng khe khẽ nắm đôi tay
+Tình anh như núi chẳng lay chuyển
+Có em trong đời, mây nhẹ bay`
+      },
+      {
+        title: "Thương Em Trong Lặng Thinh",
+        content: `Anh nhấp ngụm trà, thức trắng đêm
+Thơ thẩn nhớ em, tựa bên thềm
+Hôm nay khẽ gió, êm đềm quá
+Chân tình lòng này, khó nói ra`
+      },
+      {
+        title: "Chờ Đến Bao Giờ",
+        content: `Đến bao giờ, anh mới gặp người thương
+Để dòng thơ chẳng dang dở trên tường  
+Gặp em rồi anh lạc mất phương hướng
+Ngỡ em là nhành hoa toả ngát hương
+
+Vừa thấy em anh đã vội thầm thương
+Nghĩ về em, thương nhớ cả đêm trường
+Chỉ dám mơ, chỉ dám hoài tưởng tượng
+Có một ngày, đôi ta cùng chung hướng`
+      },
+      {
+        title: "Đoạn Biệt Ly",
+        content: `Người đi người có tiếc không? 
+Tình ai gây dựng, ai trồng cho em 
+Yêu em bất kể ngày đêm
+Mà sao em nỡ buông lời dèm pha
+
+Yêu em có những xót xa
+Tình xưa như gió bay qua mái đầu
+Ngày em rời bước qua cầu
+Em cũng chẳng nỡ quay đầu nhìn anh
+
+Sao người lại vội quên nhanh
+Quên đi tình cảm chân thành anh trao
+Quên bao kỉ niệm hôm nào
+Bỏ anh trong giấc chiêm bao một mình
+
+Bỏ anh trong đống chân tình
+Mình anh xây dựng rồi tự rời đi
+Bỏ anh trong cuộc chia ly
+Em đi theo kẻ em thương mất rồi
+
+Để anh hờ hững bên đồi
+Bên chai rượu quý, dĩa mồi chưa vơi
+Nỗi buồn khó thể buông lơi
+Mong em hạnh phúc trọn đời em nha
+
+Tuy người chẳng hề thương ta
+Mà sao lòng vẫn bôn ba lắm điều
+Ngẫn ngơ suy nghĩ thật nhiều
+Trái tim vẫn nhớ những chiều bên nhau
+
+Yêu em dẫu lắm khổ đau
+Vẫn mong có cảnh, cau trầu sang thăm
+Thế nhưng nay đành biệt tăm
+Đôi ta lạc lối, xa xăm giữa đời.`
+      },
+
+      // Thêm bài thơ tại đây nếu bạn muốn
+    ];
+
+    const poemsPerPage = 5;
+    let currentPage = 0;
+
+    function displayPoems() {
+      const container = document.getElementById("poemContainer");
+      container.innerHTML = "";
+      const start = currentPage * poemsPerPage;
+      const end = Math.min(start + poemsPerPage, poems.length);
+
+      for (let i = start; i < end; i++) {
+        const div = document.createElement("div");
+        div.className = "poem";
+        div.innerHTML = `<h3>${poems[i].title}</h3><p>${poems[i].content}</p>`;
+        container.appendChild(div);
+      }
+
+      // Hiệu ứng fade-in
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".poem").forEach((poem, i) => {
+          setTimeout(() => {
+            poem.classList.add("visible");
+          }, i * 400);
+        });
+      });
+    }
+
+    function nextPage() {
+      if ((currentPage + 1) * poemsPerPage < poems.length) {
+        currentPage++;
+        displayPoems();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        displayPoems();
+      }
+    }
+    function goToPage() {
+  const input = document.getElementById("pageInput");
+  let page = parseInt(input.value);
+  const totalPages = Math.ceil(poems.length / poemsPerPage);
+
+  if (!isNaN(page) && page >= 1 && page <= totalPages) {
+    currentPage = page - 1;
+    displayPoems();
+  } else {
+    alert(`Vui lòng nhập số trang từ 1 đến ${totalPages}`);
+  }
+}
+
+    // Hiển thị lần đầu
+    displayPoems();
+  </script>
+</body>
+</html>
